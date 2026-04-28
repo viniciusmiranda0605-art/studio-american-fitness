@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio American Fitness</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+header {
+    background: linear-gradient(90deg, #ff6600, #000);
+    padding: 20px;
+    text-align: center;
+}
+
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #ff6600;
+}
+
+.btn {
+    background: #ff6600;
+    padding: 15px 25px;
+    color: #fff;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.planos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #111;
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #ff6600;
+}
+
+.card h3 {
+    color: #ff6600;
+}
+
+input, select {
+    width: 80%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+iframe {
+    width: 100%;
+    height: 300px;
+    border-radius: 15px;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💪 Studio American Fitness</h1>
+</header>
+
+<!-- SOBRE -->
+<section>
+    <h2>🔥 Sobre a Academia</h2>
+    <p>Equipe com professores masculinos e femininos preparados para te ajudar a alcançar seus objetivos.</p>
+</section>
+
+<!-- PLANOS DETALHADOS -->
+<section>
+    <h2>💰 Nossos Planos</h2>
+
+    <div class="planos">
+
+        <div class="card">
+            <h3>Mensal</h3>
+            <p><strong>R$ 129,90</strong></p>
+            <p>Ideal para quem quer flexibilidade.</p>
+        </div>
+
+        <div class="card">
+            <h3>Trimestral</h3>
+            <p><strong>3x de R$ 99,00</strong></p>
+            <p>Mais economia e compromisso.</p>
+        </div>
+
+        <div class="card">
+            <h3>Família</h3>
+            <p><strong>R$ 99,00</strong></p>
+            <p>Treine com quem você gosta.</p>
+        </div>
+
+        <div class="card">
+            <h3>Anual</h3>
+            <p><strong>12x de R$ 89,00</strong></p>
+            <p>Melhor custo-benefício.</p>
+        </div>
+
+    </div>
+
+    <p style="margin-top:20px;">
+        ✔ Todos os planos incluem:<br>
+        Avaliação física completa<br>
+        Acompanhamento individualizado<br>
+        Treinos personalizados para cada aluno
+    </p>
+</section>
+
+<!-- HORÁRIOS -->
+<section>
+    <h2>⏰ Horários</h2>
+    <p>Segunda a Quinta: 05:00 às 21:00</p>
+    <p>Sexta: 05:00 às 20:00</p>
+    <p>Sábado: 09:00 às 12:00</p>
+</section>
+
+<!-- AGENDAMENTO -->
+<section>
+    <h2>📲 Agende seu treino</h2>
+
+    <form onsubmit="enviarWhats(event)">
+        <input type="text" id="nome" placeholder="Seu nome" required>
+        <input type="tel" id="telefone" placeholder="Seu telefone" required>
+
+        <select id="plano" required>
+            <option value="">Escolha um plano</option>
+            <option>Mensal - R$129,90</option>
+            <option>Trimestral - 3x R$99,00</option>
+            <option>Família - R$99,00</option>
+            <option>Anual - 12x R$89,00</option>
+        </select>
+
+        <select id="dia" required onchange="atualizarHorarios()">
+            <option value="">Escolha o dia</option>
+            <option value="seg">Segunda</option>
+            <option value="ter">Terça</option>
+            <option value="qua">Quarta</option>
+            <option value="qui">Quinta</option>
+            <option value="sex">Sexta</option>
+            <option value="sab">Sábado</option>
+        </select>
+
+        <select id="horario" required>
+            <option value="">Escolha o horário</option>
+        </select>
+
+        <button class="btn" type="submit">Agendar no WhatsApp</button>
+    </form>
+</section>
+
+<!-- CONTATO -->
+<section>
+    <h2>📞 Contato</h2>
+
+    <a class="btn" href="https://wa.me/5535991318702">Falar no WhatsApp</a>
+
+    <p style="margin-top:20px;">📸 Instagram:</p>
+    <a class="btn" href="https://instagram.com/studioamerican_fitness" target="_blank">
+        @studioamerican_fitness
+    </a>
+
+    <h3 style="margin-top:30px;">📍 Localização</h3>
+    <iframe src="https://www.google.com/maps?q=R.+ASSEMBLEIA+DOS+ANCIÕES,+Campo+Belo+-+MG&output=embed"></iframe>
+</section>
+
+<script>
+function gerarHorarios(inicio, fim) {
+    let horarios = [];
+    for (let i = inicio; i <= fim; i++) {
+        let hora = i.toString().padStart(2, '0') + ":00";
+        horarios.push(hora);
+    }
+    return horarios;
+}
+
+function atualizarHorarios() {
+    let dia = document.getElementById("dia").value;
+    let select = document.getElementById("horario");
+
+    select.innerHTML = '<option value="">Escolha o horário</option>';
+
+    let horarios = [];
+
+    if (["seg","ter","qua","qui"].includes(dia)) {
+        horarios = gerarHorarios(5,21);
+    } else if (dia === "sex") {
+        horarios = gerarHorarios(5,20);
+    } else if (dia === "sab") {
+        horarios = gerarHorarios(9,12);
+    }
+
+    horarios.forEach(h => {
+        let option = document.createElement("option");
+        option.value = h;
+        option.textContent = h;
+        select.appendChild(option);
+    });
+}
+
+function enviarWhats(event) {
+    event.preventDefault();
+
+    let nome = document.getElementById("nome").value;
+    let telefone = document.getElementById("telefone").value;
+    let plano = document.getElementById("plano").value;
+    let dia = document.getElementById("dia").selectedOptions[0].text;
+    let horario = document.getElementById("horario").value;
+
+    let msg = `Olá! Meu nome é ${nome}%0A📞 Telefone: ${telefone}%0A💪 Plano: ${plano}%0A📅 Dia: ${dia}%0A⏰ Horário: ${horario}%0AQuero agendar meu treino!`;
+
+    window.open(`https://wa.me/5535991318702?text=${msg}`, "_blank");
+}
+</script>
+
+</body>
+</html>
